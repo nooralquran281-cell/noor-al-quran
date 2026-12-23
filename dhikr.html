@@ -3,92 +3,117 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dhikr - Lumière Islamique</title>
+<meta name="theme-color" content="#090909">
+<title>Dhikr - Noor Al-Quran</title>
+<link rel="stylesheet" href="theme.css">
 <style>
 *{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
 body{
- margin:0;padding:10px;
- background:#101713;color:#f5f5f5;
- font-family:Arial,sans-serif;
+ background:#090909;color:#eee;font-family:Arial,sans-serif;
+ padding:8px;display:flex;flex-direction:column;gap:6px;
 }
-h1{text-align:center;color:#d9bd78}
-h2{color:#d9bd78}
-.panel{
- background:#1c2922;border:1px solid #34483b;
- border-radius:12px;padding:12px;margin:10px 0;
+header{text-align:center;flex-shrink:0;position:relative}
+header h1{font-size:clamp(20px,5vw,27px);color:#C0C0C0;margin:3px}
+header p{color:#d8bd7a;font-size:12px;margin:2px}
+.retour{position:absolute;left:2px;top:5px;color:#d8bd7a;text-decoration:none;font-size:12px}
+.compteur{text-align:center;flex-shrink:0}
+.cercle{
+ width:clamp(125px,35vw,155px);height:clamp(125px,35vw,155px);
+ border:4px solid #C0C0C0;border-radius:50%;
+ margin:5px auto;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;
+ box-shadow:0 0 15px #c0c0c044;
 }
-.compteur{text-align:center}
-.nombre{
- font-size:44px;color:#e3c77f;
- margin:10px;
+.nombre{font-size:clamp(36px,10vw,48px);color:#e0bd69;font-weight:bold}
+.total{font-size:17px;color:#ddd}
+.info{font-size:11px;color:#aaa;margin:3px}
+.commandes{display:flex;justify-content:center;gap:10px;margin:5px}
+button,select{
+ border:1px solid #665632;border-radius:12px;
+ background:#202020;color:#eee;padding:9px;
+ font-weight:bold;font-size:14px;
 }
-button{
- border:0;border-radius:12px;padding:14px;
- background:#b99a56;color:#111;
- font-size:16px;font-weight:bold;
- cursor:pointer;
+.commandes button{width:48px;height:42px;font-size:20px}
+.commandes .plus{background:#d8b45e;color:#111;width:75px;font-size:25px}
+.selection{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:6px;background:#171717;border:1px solid #4b4028;
+ border-radius:12px;padding:7px 9px;flex-shrink:0;
 }
-button:active{transform:scale(.97)}
-.grand{width:100%;font-size:17px;padding:13px}
-.secondaire{background:#34483b;color:white}
+.selection-text{min-width:0;text-align:center;flex:1}
+.selection-text strong{display:block;color:#d8bd7a;font-size:13px}
+.selection-text span{display:block;color:#eee;font-size:17px;direction:rtl}
+.selection-text small{display:block;color:#aaa;font-size:10px}
+#ecouter{color:#e0bd69;white-space:nowrap;font-size:12px}
+.categories-panel{
+ flex:1;min-height:0;background:#151515;
+ border:1px solid #806b3d;border-radius:13px;
+ padding:7px;display:flex;flex-direction:column;
+}
+.categories-panel h2{text-align:center;color:#ddd;font-size:15px;margin:3px 0 7px}
 .categories{
- display:grid;grid-template-columns:1fr 1fr;gap:10px;
+ flex:1;min-height:0;display:grid;
+ grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,1fr);gap:5px;
 }
 .categories button{
- background:#26382e;color:white;
- border:1px solid #526b58;
+ padding:4px;font-size:clamp(10px,2.8vw,13px);
+ background:#202020;border:1px solid #555;color:#ddd;
+ border-radius:10px;min-height:0;
 }
-.categories button.active{background:#b99a56;color:#111}
-.phonetique{color:#d9bd78;font-style:italic;font-size:13px;margin-top:4px}
-.arabe{
- font-size:22px;text-align:right;
- line-height:1.6;color:#f1d99d;
+.categories button.active{background:#d8b45e;color:#111;border-color:#f0d28c}
+#choixDhikr{width:100%;background:#d8b45e;color:#111;flex-shrink:0}
+footer{text-align:center;color:#d8bd7a;font-size:10px;flex-shrink:0;padding:2px}
+@media(max-height:680px){
+ body{gap:3px;padding:5px}
+ header h1{font-size:19px}
+ .cercle{width:112px;height:112px;margin:2px auto}
+ .nombre{font-size:34px}
+ .categories-panel h2{margin:2px}
+ .categories{gap:3px}
+ .categories button{font-size:10px;padding:2px}
+ .selection{padding:4px}
 }
-.invocation{
- border-bottom:1px solid #405044;
- padding:8px 0;
-}
-.info{color:#b9c4ba;font-size:14px}
-a{color:#e3c77f}
-.retour{display:block;text-align:left;margin-bottom:10px;text-decoration:none;font-weight:bold}
 </style>
-  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
+<header>
+ <a class="retour" href="index.html">⌂ Accueil</a>
+ <h1>📿 Noor Al-Quran</h1>
+ <p>Dhikr et invocations</p>
+</header>
 
-<a class="retour" href="index.html">⌂ Retour à l'accueil</a>
-<h1>📿 Lumière Islamique</h1>
-<p style="text-align:center;color:#b9c4ba">Plateforme Dhikr et invocations</p>
-
-
-
-
-
-
-
-
-
-
-
-<section class="panel">
- <h2 id="titre">Choisis une catégorie</h2>
- <div id="invocations"></div>
+<section class="compteur">
+ <div class="cercle">
+  <div class="nombre" id="nombre">0</div>
+  <div class="total">/ 33</div>
+  <div class="info">Dhikr effectués</div>
+ </div>
+ <div class="info">Objectif : 33</div>
+ <div class="commandes">
+  <button onclick="retirer()" aria-label="Diminuer">−</button>
+  <button class="plus" onclick="ajouter()" aria-label="Ajouter">+</button>
+  <button onclick="reinitialiser()" aria-label="Réinitialiser">↻</button>
+ </div>
 </section>
 
-<section class="panel compteur">
- <h2>Compteur Tasbih</h2>
- <div class="nombre" id="nombre">0</div>
- <p class="info" id="objectif">Objectif : 33</p>
- <button class="grand" onclick="ajouter()">+1 Dhikr</button>
- <br><br>
- <button class="secondaire" onclick="reinitialiser()">Réinitialiser</button>
- <p class="info" id="message">Ton compteur est sauvegardé automatiquement.</p>
-</section>
+<div class="selection">
+ <div class="selection-text">
+  <strong id="nomDhikr">Tasbih</strong>
+  <span id="arabeActif" dir="rtl"></span>
+  <small id="traductionActive"></small>
+ </div>
+ <button id="ecouter" onclick="ecouterDhikr()">🔊 Écouter</button>
+</div>
 
-<section class="panel">
+<select id="choixDhikr" aria-label="Choisir un Dhikr"></select>
+
+<section class="categories-panel">
  <h2>Les 10 catégories</h2>
  <div class="categories" id="categories"></div>
 </section>
+
+<footer>✦ Qu’Allah accepte notre Dhikr ✦</footer>
 
 <script>
 const donnees=[
@@ -128,70 +153,78 @@ const donnees=[
 
 let compteur=Number(localStorage.getItem("noorDhikrCompteur"))||0;
 let categorieActive=0;
+let itemActif=donnees[0].items[0];
 
 function afficherCompteur(){
  document.getElementById("nombre").textContent=compteur;
  localStorage.setItem("noorDhikrCompteur",compteur);
 }
-
 function ajouter(){
  compteur++;
  afficherCompteur();
- if(compteur===33){
-  document.getElementById("message").textContent="Objectif de 33 atteint. Tu peux continuer ou réinitialiser.";
- }else{
-  document.getElementById("message").textContent="Qu'Allah accepte ton Dhikr.";
- }
 }
-
+function retirer(){
+ compteur=Math.max(0,compteur-1);
+ afficherCompteur();
+}
 function reinitialiser(){
  compteur=0;
  afficherCompteur();
- document.getElementById("message").textContent="Compteur remis à zéro.";
 }
-
+function afficherDhikr(i,j){
+ categorieActive=i;
+ itemActif=donnees[i].items[j];
+ document.getElementById("nomDhikr").textContent=donnees[i].nom;
+ document.getElementById("arabeActif").textContent=itemActif[0];
+ document.getElementById("traductionActive").textContent=itemActif[1];
+ document.querySelectorAll(".categories button").forEach((b,k)=>{
+  b.classList.toggle("active",k===i);
+ });
+}
 function afficherCategories(){
  const zone=document.getElementById("categories");
  donnees.forEach((cat,i)=>{
   const bouton=document.createElement("button");
   bouton.textContent=cat.nom;
-  bouton.onclick=()=>afficherCategorie(i);
-  bouton.id="cat"+i;
+  bouton.onclick=()=>{
+   remplirChoix(i);
+   afficherDhikr(i,0);
+  };
   zone.appendChild(bouton);
  });
 }
-
-function afficherCategorie(i){
- categorieActive=i;
- document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
- document.getElementById("cat"+i).classList.add("active");
- document.getElementById("titre").textContent=donnees[i].nom;
- const zone=document.getElementById("invocations");
- zone.innerHTML="";
- donnees[i].items.forEach(item=>{
-  const bloc=document.createElement("div");
-  bloc.className="invocation";
-  const arabe=document.createElement("div");
-  arabe.className="arabe";
-  arabe.dir="rtl";
-  arabe.textContent=item[0];
-  const traduction=document.createElement("p");
-  traduction.textContent=item[1];
-
-  const phonetique=document.createElement("p");
-  phonetique.className="phonetique";
-  phonetique.textContent=item[2] || "Phonétique à compléter";
-
-  bloc.append(arabe,traduction,phonetique);
-  zone.appendChild(bloc);
+function remplirChoix(i){
+ const choix=document.getElementById("choixDhikr");
+ choix.innerHTML="";
+ donnees[i].items.forEach((item,j)=>{
+  const option=document.createElement("option");
+  option.value=i+"-"+j;
+  option.textContent=item[2];
+  choix.appendChild(option);
  });
+ choix.value=i+"-0";
 }
-
+document.getElementById("choixDhikr").addEventListener("change",e=>{
+ const [i,j]=e.target.value.split("-").map(Number);
+ afficherDhikr(i,j);
+});
+function ecouterDhikr(){
+ if(!("speechSynthesis" in window)){
+  alert("La lecture audio n'est pas disponible sur cet appareil.");
+  return;
+ }
+ window.speechSynthesis.cancel();
+ const parole=new SpeechSynthesisUtterance(itemActif[0]);
+ parole.lang="ar-SA";
+ parole.rate=0.8;
+ window.speechSynthesis.speak(parole);
+}
 afficherCompteur();
 afficherCategories();
-afficherCategorie(0);
+remplirChoix(0);
+afficherDhikr(0,0);
 </script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-client.js"></script>
 <script src="sync.js"></script>
 <script src="theme.js"></script>
